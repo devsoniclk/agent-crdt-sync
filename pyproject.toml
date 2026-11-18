@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-crdt-sync"
+version = "0.1.0"
+description = "Decentralized Conflict-Free Replicated Data Type (CRDT) State Synchronization Engine for Autonomous AI Agent Swarms"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Lakshitha Dananjaya", email = "dananjayarox01@gmail.com" }
+]
+keywords = [
+    "ai-agents",
+    "crdt",
+    "distributed-systems",
+    "state-synchronization",
+    "multi-agent-swarms",
+    "vector-clock",
+    "merkle-dag",
+    "peer-to-peer",
+    "byzantine-fault-tolerance"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Distributed Computing",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.0.0"
+]
+
+[project.scripts]
+agent-crdt-sync = "agent_crdt_sync.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/devsoniclk/agent-crdt-sync"
+Repository = "https://github.com/devsoniclk/agent-crdt-sync"
+Issues = "https://github.com/devsoniclk/agent-crdt-sync/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agent_crdt_sync*"]
+
+[tool.setuptools.package-data]
+agent_crdt_sync = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --strict-markers"
